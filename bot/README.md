@@ -5,7 +5,7 @@ bewusst klein: Er meldet sich bei Discord an, beantwortet `x?ping` mit `Pong!`
 und bietet die erste einfache Wörterbuchsuche. Diese Befehle sind zunächst
 bewusst exakt und verzichten auf Fuzzy-Suche oder automatische Morphologie:
 
-- `x?tlh mu'` — Klingonisch nachschlagen
+- `x?tlh mu' [de|en]` — Klingonisch nachschlagen
 - `x?de Wort` / `x?en word` — Deutsch oder Englisch nach Klingonisch nachschlagen
 - `x!mugh tlh *mu'* de` — explizite Suche mit alter Befehlssyntax
 - `x!yIngu'` — Bot- und Datenbankinformationen

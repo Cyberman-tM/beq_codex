@@ -59,9 +59,12 @@ export const tlhCommand = {
   name: 'tlh',
   async execute(message, args) {
     const preferences = await preferenceStore.get(message.author.id);
-    const term = args.join(' ').trim();
+    const possibleTarget = args.at(-1)?.toLowerCase();
+    const hasExplicitTarget = isLanguage(possibleTarget) && possibleTarget !== 'tlh';
+    const targetLanguage = hasExplicitTarget ? possibleTarget : preferences.language;
+    const term = args.slice(0, hasExplicitTarget ? -1 : undefined).join(' ').trim();
     if (!term) {
-      await sendStandalone(message, 'Verwendung: `x?tlh <Wort>`');
+      await sendStandalone(message, 'Verwendung: `x?tlh <Wort> [de|en]`');
       return;
     }
 
@@ -74,7 +77,7 @@ export const tlhCommand = {
 
     // Do not use message.reply here: Discord resolves a reply by message ID,
     // so editing the original command would also change the old reply preview.
-    await sendStandalone(message, formatResults(term, 'tlh', preferences.language, results, fragment, preferences.short));
+    await sendStandalone(message, formatResults(term, 'tlh', targetLanguage, results, fragment, preferences.short));
   },
 };
 

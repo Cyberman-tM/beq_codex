@@ -2,7 +2,7 @@ import { sendStandalone } from './respond.js';
 
 const HELP_LINES = [
   '**Übersetzung**',
-  '`x?tlh <Wort>` — Klingonisch nachschlagen',
+  '`x?tlh <Wort> [de|en]` — Klingonisch nachschlagen',
   '`x?de <Wort>` / `x?en <Wort>` — deutsches oder englisches Wort nachschlagen',
   '`x!mugh <Quelle> <Wort> [Ziel]` — Übersetzung mit expliziten Sprachen',
   '',
