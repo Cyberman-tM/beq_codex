@@ -7,6 +7,7 @@ const HELP_LINES = [
   '`x!mugh <Quelle> <Wort> [Ziel]` — Übersetzung mit expliziten Sprachen',
   '',
   '**Persönliche Einstellungen**',
+  '_Werden derzeit nur bis zum nächsten Bot-Neustart gespeichert._',
   '`x!config lang de|en` — Standardsprache setzen',
   '`x!config kurz an|aus` — Kurzformat setzen',
   '`x!config show` — Einstellungen anzeigen',
