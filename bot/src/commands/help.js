@@ -1,0 +1,30 @@
+import { sendStandalone } from './respond.js';
+
+const HELP_LINES = [
+  '**Übersetzung**',
+  '`x?tlh <Wort>` — Klingonisch nachschlagen',
+  '`x?de <Wort>` / `x?en <Wort>` — deutsches oder englisches Wort nachschlagen',
+  '`x!mugh <Quelle> <Wort> [Ziel]` — Übersetzung mit expliziten Sprachen',
+  '',
+  '**Persönliche Einstellungen**',
+  '`x!config lang de|en` — Standardsprache setzen',
+  '`x!config kurz an|aus` — Kurzformat setzen',
+  '`x!config show` — Einstellungen anzeigen',
+  '`x!config reset` — Einstellungen zurücksetzen',
+  '',
+  '**Weitere Befehle**',
+  '`x!yIngu\'` — Bot identifizieren',
+  '`x!yIcha\' <prefix|verbsuffix|nounsuffix> [de|en] [Typ]` — Affixe anzeigen',
+  '`x!le\'rat` — Persönlichkeitsreaktion',
+  '`x!tlhIngan` — Klingonisch-bezogene Reaktion',
+  '`x!ping` — Verbindung testen',
+  '`x!help` — diese Übersicht',
+].join('\n');
+
+export const helpCommand = {
+  name: 'help',
+  async execute(message) {
+    await sendStandalone(message, HELP_LINES);
+  },
+};
+

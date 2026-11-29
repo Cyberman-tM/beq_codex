@@ -114,3 +114,13 @@ export const mughCommand = {
     await sendStandalone(message, formatResults(term, sourceLanguage, targetLanguage, results, fragment, preferences.short));
   },
 };
+
+/** ?de and ?en — old shorthand for looking up a word in that source language. */
+export const languageShortcutCommands = ['de', 'en'].map((sourceLanguage) => ({
+  name: sourceLanguage,
+  async execute(message, args) {
+    // In the old bot ?de/?en meant "translate into Klingon", regardless of
+    // the user's normal output-language preference.
+    await mughCommand.execute(message, [sourceLanguage, ...args, 'tlh']);
+  },
+}));

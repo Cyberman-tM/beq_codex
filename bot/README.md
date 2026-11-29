@@ -6,8 +6,12 @@ und bietet die erste einfache Wörterbuchsuche. Diese Befehle sind zunächst
 bewusst exakt und verzichten auf Fuzzy-Suche oder automatische Morphologie:
 
 - `x?tlh mu'` — Klingonisch nachschlagen
+- `x?de Wort` / `x?en word` — Deutsch oder Englisch nach Klingonisch nachschlagen
 - `x!mugh tlh *mu'* de` — explizite Suche mit alter Befehlssyntax
 - `x!yIngu'` — Bot- und Datenbankinformationen
+- `x!yIcha' prefix|verbsuffix|nounsuffix` — Präfixe und Suffixe anzeigen
+- `x!le'rat` und `x!tlhIngan` — Persönlichkeitsreaktionen
+- `x!help` — Übersicht der eingebauten Befehle
 - `x!config lang en` — persönliche Standardsprache setzen
 - `x!config kurz an` — Kurzformat aktivieren
 

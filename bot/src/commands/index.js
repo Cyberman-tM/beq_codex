@@ -2,6 +2,10 @@ import { pingCommand } from './ping.js';
 import { mughCommand, tlhCommand } from './translate.js';
 import { identityCommand } from './identity.js';
 import { configCommand } from './config.js';
+import { helpCommand } from './help.js';
+import { leratCommand, tlhInganCommand } from './personality.js';
+import { affixesCommand } from './affixes.js';
+import { languageShortcutCommands } from './translate.js';
 
 // Neue Textbefehle werden hier registriert. Jedes Kommando bleibt in einer
 // eigenen Datei, damit index.js nicht zur großen Sammeldatei anwächst.
@@ -11,6 +15,11 @@ const commands = new Map([
   [mughCommand.name, mughCommand],
   [identityCommand.name, identityCommand],
   [configCommand.name, configCommand],
+  [helpCommand.name, helpCommand],
+  [leratCommand.name, leratCommand],
+  [tlhInganCommand.name, tlhInganCommand],
+  [affixesCommand.name.toLowerCase(), affixesCommand],
+  ...languageShortcutCommands.map((command) => [command.name, command]),
 ]);
 
 export async function handleMessage(message, prefix) {

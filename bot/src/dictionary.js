@@ -78,6 +78,29 @@ export function lookupFragment(term, sourceLanguage = 'tlh', limit = 5) {
   return lookupWithPattern(`*${term}*`, term, sourceLanguage, limit);
 }
 
+/** Return dictionary entries tagged as Klingon prefixes or suffixes. */
+export function lookupAffixes(kind, family = 'all', limit = 100) {
+  if (!['prefix', 'suffix'].includes(kind)) {
+    return [];
+  }
+
+  const familyPattern = family === 'verb'
+    ? 'v:*'
+    : family === 'noun'
+      ? 'n:*'
+      : '*';
+  const tag = kind === 'prefix' ? 'pref' : 'suff';
+  const rows = database.prepare(`
+    SELECT _id, entry_name, part_of_speech, definition, definition_de
+    FROM mem
+    WHERE part_of_speech GLOB ? AND part_of_speech GLOB ?
+    ORDER BY _id
+    LIMIT ?
+  `).all(`${familyPattern}`, `*${tag}*`, limit);
+
+  return rows;
+}
+
 export function isLanguage(code) {
   return Boolean(getLanguage(code));
 }
