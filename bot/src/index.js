@@ -31,6 +31,9 @@ if (config) {
     ],
   });
 
+  // This is deliberately process-local: it describes the current bot run,
+  // not the age of the Heroku application or the Discord account.
+  client.startedAt = new Date();
   client.dictionaryEntryCount = countEntries();
 
   client.once(Events.ClientReady, (readyClient) => {

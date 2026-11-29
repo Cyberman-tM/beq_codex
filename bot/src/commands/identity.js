@@ -16,6 +16,17 @@ function readSourceInfo() {
   }
 }
 
+function formatStartedAt(value) {
+  if (!(value instanceof Date) || Number.isNaN(value.getTime())) {
+    return 'unbekannt';
+  }
+  return value.toLocaleString('de-AT', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+    timeZone: 'Europe/Vienna',
+  });
+}
+
 /**
  * x!yIngu' — identify the bot and its current dictionary build.
  */
@@ -26,6 +37,7 @@ export const identityCommand = {
     const content = [
       `**devbeq — ${BOT_NAME}**`,
       `Version: ${packageInfo.version}`,
+      `Aktiv seit: ${formatStartedAt(message.client.startedAt)}`,
       'Ein Klingonisch-Nachschlagebot für Discord.',
       `Datenbankeinträge: ${entryCount}`,
       '```text',
