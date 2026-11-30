@@ -1,6 +1,7 @@
 import { isLanguage, languageName, lookup, lookupFragment } from '../dictionary.js';
 import { describePartOfSpeech } from '../partOfSpeech.js';
 import { preferenceStore } from '../preferences.js';
+import { wikiLink } from '../wiki.js';
 import { sendStandalone } from './respond.js';
 
 const MAX_RESULTS = 5;
@@ -20,9 +21,16 @@ function translationValue(entry, targetLanguage) {
   return valueOrFallback(entry.definition);
 }
 
-function formatEntry(entry, targetLanguage, short = false) {
+function formatEntry(entry, sourceLanguage, targetLanguage, short = false) {
+  const link = wikiLink(entry.entry_name, sourceLanguage, targetLanguage);
+  const informationLabel = targetLanguage === 'de' ? 'Weitere Informationen:' : 'More information:';
+
   if (short) {
-    return `**${entry.entry_name}** — ${translationValue(entry, targetLanguage)}`;
+    const lines = [`**${entry.entry_name}** — ${translationValue(entry, targetLanguage)}`];
+    if (link) {
+      lines.push('', informationLabel, `[Klingonisch-Wiki](${link})`);
+    }
+    return lines.join('\n');
   }
 
   const outputLanguage = targetLanguage === 'en' ? 'en' : 'de';
@@ -34,11 +42,17 @@ function formatEntry(entry, targetLanguage, short = false) {
   const trailingDetails = partOfSpeech.details.length > 0
     ? `*${partOfSpeech.details.join(' · ')}*`
     : '';
-  return [
+  const lines = [
     title,
     `${targetLanguage.toUpperCase()}: ${translationValue(entry, targetLanguage)}`,
-    trailingDetails,
-  ].filter(Boolean).join('\n');
+  ];
+  if (trailingDetails) {
+    lines.push(trailingDetails);
+  }
+  if (link) {
+    lines.push('', informationLabel, `[Klingonisch-Wiki](${link})`);
+  }
+  return lines.join('\n');
 }
 
 function formatResults(term, sourceLanguage, targetLanguage, results, fragment = false, short = false) {
@@ -49,7 +63,7 @@ function formatResults(term, sourceLanguage, targetLanguage, results, fragment =
   const header = fragment
     ? `**Keine exakte Übereinstimmung. Fragmenttreffer für \`${term}\` (${results.length})**`
     : `**${results.length} Treffer für \`${term}\`**`;
-  const body = results.map((entry) => formatEntry(entry, targetLanguage, short)).join('\n\n');
+  const body = results.map((entry) => formatEntry(entry, sourceLanguage, targetLanguage, short)).join('\n\n');
   const message = `${header}\n\n${body}`;
   return message.length <= MAX_MESSAGE_LENGTH
     ? message

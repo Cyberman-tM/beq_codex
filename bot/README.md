@@ -22,6 +22,10 @@ Bearbeitete eigene Nachrichten werden ebenfalls verarbeitet. Dadurch kann ein
 Befehl in Discord mit Cursor-Up zurückgeholt, leicht geändert und erneut
 gesendet werden.
 
+Bei gefundenen Wörtern ergänzt beq einen Link zum passenden Eintrag im
+Klingonisch-Wiki. Die Seite wird nicht vorher abgerufen; ein noch nicht
+vorhandener Eintrag kann daher zu einer 404-Seite führen.
+
 Benutzereinstellungen werden derzeit nur im Arbeitsspeicher gehalten und gehen
 bei einem Neustart verloren. Der Zugriff läuft über `src/preferences.js`, damit
 später ein persistenter Speicher ergänzt werden kann.
