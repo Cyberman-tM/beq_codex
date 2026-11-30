@@ -10,8 +10,9 @@ import { MessageFlags } from 'discord.js';
 export function sendStandalone(message, content) {
   return message.channel.send({
     content: `\u200b\n${content}\n\u200b`,
-    // Translation results may contain external wiki links. Suppress Discord's
-    // automatic preview globally so one command cannot create a large embed.
-    flags: MessageFlags.SuppressEmbeds,
+    // Translation results may contain external wiki links. Suppress previews
+    // and notifications globally: beq replies remain visible in the channel,
+    // but routine lookups do not interrupt members with a sound or push alert.
+    flags: MessageFlags.SuppressEmbeds | MessageFlags.SuppressNotifications,
   });
 }
