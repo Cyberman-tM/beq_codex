@@ -1,3 +1,5 @@
+import { MessageFlags } from 'discord.js';
+
 /**
  * Send a standalone bot message with a small visual buffer around it.
  *
@@ -6,5 +8,10 @@
  * the context preview of earlier translation results.
  */
 export function sendStandalone(message, content) {
-  return message.channel.send(`\u200b\n${content}\n\u200b`);
+  return message.channel.send({
+    content: `\u200b\n${content}\n\u200b`,
+    // Translation results may contain external wiki links. Suppress Discord's
+    // automatic preview globally so one command cannot create a large embed.
+    flags: MessageFlags.SuppressEmbeds,
+  });
 }
