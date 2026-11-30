@@ -61,14 +61,15 @@ function formatResults(term, sourceLanguage, targetLanguage, results, fragment =
  */
 export const tlhCommand = {
   name: 'tlh',
-  async execute(message, args) {
+  async execute(message, args, prefixes) {
     const preferences = await preferenceStore.get(message.author.id);
+    const shortPrefix = prefixes?.shortPrefix ?? 'x?';
     const possibleTarget = args.at(-1)?.toLowerCase();
     const hasExplicitTarget = isLanguage(possibleTarget) && possibleTarget !== 'tlh';
     const targetLanguage = hasExplicitTarget ? possibleTarget : preferences.language;
     const term = args.slice(0, hasExplicitTarget ? -1 : undefined).join(' ').trim();
     if (!term) {
-      await sendStandalone(message, 'Verwendung: `x?tlh <Wort> [de|en]`');
+      await sendStandalone(message, `Verwendung: \`${shortPrefix}tlh <Wort> [de|en]\``);
       return;
     }
 
@@ -93,10 +94,11 @@ export const tlhCommand = {
  */
 export const mughCommand = {
   name: 'mugh',
-  async execute(message, args) {
+  async execute(message, args, prefixes) {
     const preferences = await preferenceStore.get(message.author.id);
+    const fullPrefix = prefixes?.fullPrefix ?? 'x!';
     if (args.length < 2) {
-      await sendStandalone(message, 'Verwendung: `x!mugh <tlh|de|en> <Suchbegriff> [de|en|tlh]`');
+      await sendStandalone(message, `Verwendung: \`${fullPrefix}mugh <tlh|de|en> <Suchbegriff> [de|en|tlh]\``);
       return;
     }
 
@@ -125,9 +127,9 @@ export const mughCommand = {
 /** ?de and ?en — old shorthand for looking up a word in that source language. */
 export const languageShortcutCommands = ['de', 'en'].map((sourceLanguage) => ({
   name: sourceLanguage,
-  async execute(message, args) {
+  async execute(message, args, prefixes) {
     // In the old bot ?de/?en meant "translate into Klingon", regardless of
     // the user's normal output-language preference.
-    await mughCommand.execute(message, [sourceLanguage, ...args, 'tlh']);
+    await mughCommand.execute(message, [sourceLanguage, ...args, 'tlh'], prefixes);
   },
 }));

@@ -18,10 +18,11 @@ function formatAffix(row, language) {
 
 export const affixesCommand = {
   name: "yIcha'",
-  async execute(message, args) {
+  async execute(message, args, prefixes) {
     const type = normalizeType(args[0]);
     if (!type) {
-      await sendStandalone(message, "Verwendung: `x!yIcha' prefix|verbsuffix|nounsuffix [de|en] [Typ]`");
+      const fullPrefix = prefixes?.fullPrefix ?? 'x!';
+      await sendStandalone(message, `Verwendung: \`${fullPrefix}yIcha' prefix|verbsuffix|nounsuffix [de|en] [Typ]\``);
       return;
     }
 

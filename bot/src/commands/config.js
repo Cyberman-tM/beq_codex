@@ -13,8 +13,9 @@ function preferenceText(preferences) {
  */
 export const configCommand = {
   name: 'config',
-  async execute(message, args) {
+  async execute(message, args, prefixes) {
     const userId = message.author.id;
+    const fullPrefix = prefixes?.fullPrefix ?? 'x!';
     const action = args[0]?.toLowerCase() ?? 'show';
 
     if (action === 'show' || action === 'anzeigen') {
@@ -30,7 +31,7 @@ export const configCommand = {
     if (action === 'lang' || action === 'language' || action === 'sprache') {
       const language = args[1]?.toLowerCase();
       if (!['de', 'en'].includes(language)) {
-        await sendStandalone(message, 'Verwendung: `x!config lang de|en`');
+        await sendStandalone(message, `Verwendung: \`${fullPrefix}config lang de|en\``);
         return;
       }
       const preferences = await preferenceStore.set(userId, { language });
@@ -41,7 +42,7 @@ export const configCommand = {
     if (action === 'short' || action === 'kurz') {
       const value = args[1]?.toLowerCase();
       if (!['on', 'off', 'an', 'aus'].includes(value)) {
-        await sendStandalone(message, 'Verwendung: `x!config kurz an|aus`');
+        await sendStandalone(message, `Verwendung: \`${fullPrefix}config kurz an|aus\``);
         return;
       }
       const preferences = await preferenceStore.set(userId, { short: value === 'on' || value === 'an' });
@@ -53,10 +54,10 @@ export const configCommand = {
       message,
       [
         'Verwendung:',
-        '`x!config lang de|en`',
-        '`x!config kurz an|aus`',
-        '`x!config show`',
-        '`x!config reset`',
+        `\`${fullPrefix}config lang de|en\``,
+        `\`${fullPrefix}config kurz an|aus\``,
+        `\`${fullPrefix}config show\``,
+        `\`${fullPrefix}config reset\``,
         `Standardwerte: Sprache ${defaultPreferences.language}, Kurzformat aus`,
       ].join('\n'),
     );

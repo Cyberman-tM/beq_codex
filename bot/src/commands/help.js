@@ -24,8 +24,13 @@ const HELP_LINES = [
 
 export const helpCommand = {
   name: 'help',
-  async execute(message) {
-    await sendStandalone(message, HELP_LINES);
+  async execute(message, _args, prefixes) {
+    const shortPrefix = prefixes?.shortPrefix ?? 'x?';
+    const fullPrefix = prefixes?.fullPrefix ?? 'x!';
+    const help = HELP_LINES
+      .replaceAll('x?', shortPrefix)
+      .replaceAll('x!', fullPrefix);
+    await sendStandalone(message, help);
   },
 };
 

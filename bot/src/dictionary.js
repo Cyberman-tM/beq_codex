@@ -31,7 +31,7 @@ const languages = {
 };
 
 function getLanguage(code) {
-  return languages[code.toLowerCase()];
+  return typeof code === 'string' ? languages[code.toLowerCase()] : undefined;
 }
 
 function searchPattern(term) {

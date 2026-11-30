@@ -6,6 +6,7 @@ import { helpCommand } from './help.js';
 import { leratCommand, tlhInganCommand } from './personality.js';
 import { affixesCommand } from './affixes.js';
 import { languageShortcutCommands } from './translate.js';
+import { getCommandPrefixes } from './prefixes.js';
 
 // Neue Textbefehle werden hier registriert. Jedes Kommando bleibt in einer
 // eigenen Datei, damit index.js nicht zur großen Sammeldatei anwächst.
@@ -23,10 +24,11 @@ const commands = new Map([
 ]);
 
 export async function handleMessage(message, prefix) {
-  const prefixes = [prefix];
+  const { short, full } = getCommandPrefixes(prefix);
+  const prefixes = [short];
   // Keep the two command families available: x?tlh and x!mugh.
   if (prefix.endsWith('?')) {
-    prefixes.push(`${prefix.slice(0, -1)}!`);
+    prefixes.push(full);
   }
 
   const matchingPrefix = prefixes.find((candidate) => message.content.startsWith(candidate));
@@ -46,5 +48,5 @@ export async function handleMessage(message, prefix) {
     return;
   }
 
-  await command.execute(message, parts);
+  await command.execute(message, parts, { shortPrefix: short, fullPrefix: full });
 }
