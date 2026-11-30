@@ -35,7 +35,7 @@ export const identityCommand = {
   async execute(message) {
     const entryCount = message.client.dictionaryEntryCount ?? 'unbekannt';
     const content = [
-      `**devbeq — ${BOT_NAME}**`,
+      `**beq — ${BOT_NAME}**`,
       `Version: ${packageInfo.version}`,
       `Aktiv seit: ${formatStartedAt(message.client.startedAt)}`,
       'Ein Klingonisch-Nachschlagebot für Discord.',

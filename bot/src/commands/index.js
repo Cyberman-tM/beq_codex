@@ -24,7 +24,7 @@ const commands = new Map([
 
 export async function handleMessage(message, prefix) {
   const prefixes = [prefix];
-  // Keep the old command families distinct during testing: x?tlh and x!mugh.
+  // Keep the two command families available: x?tlh and x!mugh.
   if (prefix.endsWith('?')) {
     prefixes.push(`${prefix.slice(0, -1)}!`);
   }

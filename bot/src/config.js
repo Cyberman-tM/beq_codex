@@ -19,8 +19,8 @@ export function loadConfig(env = process.env) {
   return {
     token,
     welcomeChannelId: env.WELCOME_CHANNEL_ID?.trim() || null,
-    // Während der parallelen Testphase unterscheidet sich devbeq bewusst vom
-    // alten Bot, der weiterhin auf '?' reagiert.
+    // Der Präfix bleibt konfigurierbar, damit Test- und Produktivinstanzen
+    // bei Bedarf parallel betrieben werden können.
     commandPrefix: env.COMMAND_PREFIX?.trim() || 'x?',
   };
 }
