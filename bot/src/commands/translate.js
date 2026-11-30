@@ -21,8 +21,10 @@ function translationValue(entry, targetLanguage) {
   return valueOrFallback(entry.definition);
 }
 
-function formatEntry(entry, sourceLanguage, targetLanguage, short = false) {
-  const link = wikiLink(entry.entry_name, sourceLanguage, targetLanguage);
+function formatEntry(entry, sourceLanguage, targetLanguage, short = false, includeWikiLink = true) {
+  const link = includeWikiLink
+    ? wikiLink(entry.entry_name, sourceLanguage, targetLanguage)
+    : null;
   const informationLabel = targetLanguage === 'de' ? 'Weitere Informationen:' : 'More information:';
 
   if (short) {
@@ -63,7 +65,15 @@ function formatResults(term, sourceLanguage, targetLanguage, results, fragment =
   const header = fragment
     ? `**Keine exakte Übereinstimmung. Fragmenttreffer für \`${term}\` (${results.length})**`
     : `**${results.length} Treffer für \`${term}\`**`;
-  const body = results.map((entry) => formatEntry(entry, sourceLanguage, targetLanguage, short)).join('\n\n');
+  const body = results
+    .map((entry, index) => formatEntry(
+      entry,
+      sourceLanguage,
+      targetLanguage,
+      short,
+      index === results.length - 1,
+    ))
+    .join('\n\n');
   const message = `${header}\n\n${body}`;
   return message.length <= MAX_MESSAGE_LENGTH
     ? message
