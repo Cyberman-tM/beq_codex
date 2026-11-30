@@ -27,13 +27,17 @@ function formatEntry(entry, targetLanguage, short = false) {
 
   const outputLanguage = targetLanguage === 'en' ? 'en' : 'de';
   const partOfSpeech = describePartOfSpeech(entry.part_of_speech, outputLanguage);
-  const title = `**${partOfSpeech.label}:** ${entry.entry_name}`;
-  const detailLine = partOfSpeech.details.length > 0
-    ? ` · *${partOfSpeech.details.join(' · ')}*`
+  const inlineDetail = partOfSpeech.inlineDetails.length > 0
+    ? ` (${partOfSpeech.inlineDetails.join(' · ')})`
+    : '';
+  const title = `**${partOfSpeech.label}**${inlineDetail}: ${entry.entry_name}`;
+  const trailingDetails = partOfSpeech.details.length > 0
+    ? `*${partOfSpeech.details.join(' · ')}*`
     : '';
   return [
-    `${title}${detailLine}`,
+    title,
     `${targetLanguage.toUpperCase()}: ${translationValue(entry, targetLanguage)}`,
+    trailingDetails,
   ].filter(Boolean).join('\n');
 }
 

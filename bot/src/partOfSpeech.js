@@ -131,6 +131,7 @@ export function describePartOfSpeech(value, language = 'de') {
   const tags = [...colonTags, ...commaTags];
   const label = (labels[language] ?? labels.de)[base] ?? base;
   const readableDetails = [];
+  const inlineDetails = [];
 
   for (const tag of tags) {
     if (/^\d+$/.test(tag)) {
@@ -138,9 +139,15 @@ export function describePartOfSpeech(value, language = 'de') {
       continue;
     }
     if (dictionary[tag]) {
-      readableDetails.push(dictionary[tag]);
+      // Food/drink is a useful semantic category beside the word class;
+      // source and grammar annotations read better after the translation.
+      if (tag === 'food') {
+        inlineDetails.push(dictionary[tag]);
+      } else {
+        readableDetails.push(dictionary[tag]);
+      }
     }
   }
 
-  return { label, details: readableDetails };
+  return { label, details: readableDetails, inlineDetails };
 }
