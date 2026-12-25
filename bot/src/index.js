@@ -3,6 +3,7 @@ import { loadConfig } from './config.js';
 import { handleMessage } from './commands/index.js';
 import { countEntries } from './dictionary.js';
 import { announceMemberJoin } from './events/memberWelcome.js';
+import { AntiFloodDetector } from './antiFlood.js';
 
 /**
  * Einstiegspunkt von beq.
@@ -35,6 +36,7 @@ if (config) {
   // not the age of the Heroku application or the Discord account.
   client.startedAt = new Date();
   client.dictionaryEntryCount = countEntries();
+  const antiFlood = new AntiFloodDetector({ alertChannelId: config.antiFloodAlertChannelId });
 
   client.once(Events.ClientReady, (readyClient) => {
     console.log(`[beq] Eingeloggt als ${readyClient.user.tag}`);
@@ -53,6 +55,13 @@ if (config) {
   // (for example with Cursor-Up) emits MessageUpdate instead, so both paths
   // must use the same command handler.
   client.on(Events.MessageCreate, processMessage);
+  client.on(Events.MessageCreate, async (message) => {
+    try {
+      await antiFlood.handleMessage(message);
+    } catch (error) {
+      console.error('[beq] Fehler bei der Anti-Flood-Erkennung:', error);
+    }
+  });
   client.on(Events.MessageUpdate, async (_oldMessage, newMessage) => {
     // MessageUpdate is also emitted for non-content changes (for example
     // embeds). Only a real user edit should re-run a command.

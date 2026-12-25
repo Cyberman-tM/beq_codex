@@ -19,6 +19,7 @@ export function loadConfig(env = process.env) {
   return {
     token,
     welcomeChannelId: env.WELCOME_CHANNEL_ID?.trim() || null,
+    antiFloodAlertChannelId: env.ANTIFLOOD_ALERT_CHANNEL_ID?.trim() || null,
     // Der Präfix bleibt konfigurierbar, damit Test- und Produktivinstanzen
     // bei Bedarf parallel betrieben werden können.
     commandPrefix: env.COMMAND_PREFIX?.trim() || 'x?',
