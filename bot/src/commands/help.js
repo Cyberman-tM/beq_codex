@@ -10,6 +10,7 @@ const HELP_LINES = [
   '_Werden derzeit nur bis zum nächsten Bot-Neustart gespeichert._',
   '`x!config lang de|en` — Standardsprache setzen',
   '`x!config kurz an|aus` — Kurzformat setzen',
+  '`x!config notes an|aus` — boQwI\'-Anmerkungen anzeigen',
   '`x!config show` — Einstellungen anzeigen',
   '`x!config reset` — Einstellungen zurücksetzen',
   '',
