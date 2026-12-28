@@ -21,7 +21,22 @@ function translationValue(entry, targetLanguage) {
   return valueOrFallback(entry.definition);
 }
 
-function formatEntry(entry, sourceLanguage, targetLanguage, short = false, includeWikiLink = true) {
+function noteLines(entry, targetLanguage, showNotes) {
+  if (!showNotes) {
+    return [];
+  }
+  const notes = targetLanguage === 'de' ? valueOrFallback(entry.notes_de, '') : valueOrFallback(entry.notes, '');
+  const lines = [];
+  if (notes) {
+    lines.push(`*${targetLanguage === 'de' ? 'Anmerkung' : 'Note'}: ${notes}*`);
+  }
+  if (entry.hidden_notes?.trim()) {
+    lines.push(`*${targetLanguage === 'de' ? 'Zusatzinfo' : 'Additional information'}: ${entry.hidden_notes.trim()}*`);
+  }
+  return lines;
+}
+
+function formatEntry(entry, sourceLanguage, targetLanguage, short = false, includeWikiLink = true, showNotes = false) {
   const link = includeWikiLink
     ? wikiLink(entry.entry_name, sourceLanguage, targetLanguage)
     : null;
@@ -32,6 +47,7 @@ function formatEntry(entry, sourceLanguage, targetLanguage, short = false, inclu
     if (link) {
       lines.push('', informationLabel, `[Klingonisch-Wiki](${link})`);
     }
+    lines.push(...noteLines(entry, targetLanguage, showNotes));
     return lines.join('\n');
   }
 
@@ -51,13 +67,14 @@ function formatEntry(entry, sourceLanguage, targetLanguage, short = false, inclu
   if (trailingDetails) {
     lines.push(trailingDetails);
   }
+  lines.push(...noteLines(entry, targetLanguage, showNotes));
   if (link) {
     lines.push('', informationLabel, `[Klingonisch-Wiki](${link})`);
   }
   return lines.join('\n');
 }
 
-function formatResults(term, sourceLanguage, targetLanguage, results, fragment = false, short = false) {
+function formatResults(term, sourceLanguage, targetLanguage, results, fragment = false, short = false, showNotes = false) {
   if (results.length === 0) {
     return `Keine Treffer für \`${term}\` in ${languageName(sourceLanguage)}.`;
   }
@@ -72,6 +89,7 @@ function formatResults(term, sourceLanguage, targetLanguage, results, fragment =
       targetLanguage,
       short,
       index === results.length - 1,
+      showNotes,
     ))
     .join('\n\n');
   const message = `${header}\n\n${body}`;
@@ -106,7 +124,7 @@ export const tlhCommand = {
 
     // Do not use message.reply here: Discord resolves a reply by message ID,
     // so editing the original command would also change the old reply preview.
-    await sendStandalone(message, formatResults(term, 'tlh', targetLanguage, results, fragment, preferences.short));
+    await sendStandalone(message, formatResults(term, 'tlh', targetLanguage, results, fragment, preferences.short, preferences.showNotes));
   },
 };
 
@@ -144,7 +162,7 @@ export const mughCommand = {
       fragment = results.length > 0;
     }
 
-    await sendStandalone(message, formatResults(term, sourceLanguage, targetLanguage, results, fragment, preferences.short));
+    await sendStandalone(message, formatResults(term, sourceLanguage, targetLanguage, results, fragment, preferences.short, preferences.showNotes));
   },
 };
 

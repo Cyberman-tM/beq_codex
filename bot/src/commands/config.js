@@ -5,6 +5,7 @@ function preferenceText(preferences) {
   return [
     `Zielsprache: ${preferences.language}`,
     `Kurzformat: ${preferences.short ? 'an' : 'aus'}`,
+    `Anmerkungen: ${preferences.showNotes ? 'an' : 'aus'}`,
   ].join('\n');
 }
 
@@ -50,15 +51,27 @@ export const configCommand = {
       return;
     }
 
+    if (action === 'notes' || action === 'anmerkungen' || action === 'notizen') {
+      const value = args[1]?.toLowerCase();
+      if (!['on', 'off', 'an', 'aus'].includes(value)) {
+        await sendStandalone(message, `Verwendung: \`${fullPrefix}config notes an|aus\``);
+        return;
+      }
+      const preferences = await preferenceStore.set(userId, { showNotes: value === 'on' || value === 'an' });
+      await sendStandalone(message, `Anmerkungen ${preferences.showNotes ? 'aktiviert' : 'deaktiviert'}.\n${preferenceText(preferences)}`);
+      return;
+    }
+
     await sendStandalone(
       message,
       [
         'Verwendung:',
         `\`${fullPrefix}config lang de|en\``,
         `\`${fullPrefix}config kurz an|aus\``,
+        `\`${fullPrefix}config notes an|aus\``,
         `\`${fullPrefix}config show\``,
         `\`${fullPrefix}config reset\``,
-        `Standardwerte: Sprache ${defaultPreferences.language}, Kurzformat aus`,
+        `Standardwerte: Sprache ${defaultPreferences.language}, Kurzformat aus, Anmerkungen aus`,
       ].join('\n'),
     );
   },

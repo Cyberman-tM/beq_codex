@@ -14,6 +14,7 @@ bewusst exakt und verzichten auf Fuzzy-Suche oder automatische Morphologie:
 - `x!help` — Übersicht der eingebauten Befehle
 - `x!config lang en` — persönliche Standardsprache setzen
 - `x!config kurz an` — Kurzformat aktivieren
+- `x!config notes an` — boQwI'-Anmerkungen und Zusatzinfos anzeigen
 
 `ping` bleibt ein Diagnosewerkzeug, damit eine neue Heroku-Installation leicht
 geprüft werden kann. Wenn eine exakte Suche nichts findet, versucht beq noch

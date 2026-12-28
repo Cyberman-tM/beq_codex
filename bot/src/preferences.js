@@ -9,6 +9,7 @@
 const DEFAULT_PREFERENCES = Object.freeze({
   language: 'de',
   short: false,
+  showNotes: false,
 });
 
 export class MemoryPreferenceStore {
