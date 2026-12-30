@@ -15,20 +15,50 @@ const database = new DatabaseSync(databasePath, { readOnly: true });
 const languages = {
   tlh: {
     name: 'Klingonisch',
-    searchColumns: ['entry_name', 'search_tags'],
+    searchColumns: ['entry_name', 'search_tags', 'notes', 'notes_de'],
     definitionColumn: 'entry_name',
   },
   en: {
     name: 'Englisch',
-    searchColumns: ['definition', 'search_tags'],
+    searchColumns: ['definition', 'search_tags', 'notes', 'notes_de'],
     definitionColumn: 'definition',
   },
   de: {
     name: 'Deutsch',
-    searchColumns: ['definition_de', 'search_tags_de'],
+    searchColumns: ['definition_de', 'search_tags_de', 'notes_de', 'notes'],
     definitionColumn: 'definition_de',
   },
 };
+
+/**
+ * Convert boQwI' inline markup to text suitable for Discord.
+ *
+ * boQwI' stores links and grammatical metadata in braces, for example
+ * `{b:sen:nolink}`.  The old beq implementation displayed these as italic
+ * text and removed the metadata.  Keeping this conversion here means every
+ * consumer of the dictionary gets the same representation.
+ */
+export function decodeBoqwiMarkup(value) {
+  if (typeof value !== 'string' || value.length === 0) {
+    return value ?? '';
+  }
+
+  return value
+    .replace(/:([a-zA-Z0-9]*)/g, '')
+    .replace(/,nolink/g, '')
+    .replace(/[{}]/g, '*');
+}
+
+function decodeEntry(entry) {
+  return {
+    ...entry,
+    definition: decodeBoqwiMarkup(entry.definition),
+    definition_de: decodeBoqwiMarkup(entry.definition_de),
+    notes: decodeBoqwiMarkup(entry.notes),
+    notes_de: decodeBoqwiMarkup(entry.notes_de),
+    hidden_notes: decodeBoqwiMarkup(entry.hidden_notes),
+  };
+}
 
 function getLanguage(code) {
   return typeof code === 'string' ? languages[code.toLowerCase()] : undefined;
@@ -46,13 +76,13 @@ function lookupWithPattern(pattern, exactTerm, sourceLanguage, limit) {
     return [];
   }
 
-  const predicates = language.searchColumns.map((column) => `${column} GLOB ?`);
+  const predicates = language.searchColumns.map((column) => `LOWER(${column}) GLOB LOWER(?)`);
   const sql = `
     SELECT _id, entry_name, part_of_speech, definition, definition_de,
-           notes, notes_de
+           notes, notes_de, hidden_notes
     FROM mem
     WHERE ${predicates.join(' OR ')}
-    ORDER BY CASE WHEN entry_name = ? THEN 0 ELSE 1 END, _id
+    ORDER BY CASE WHEN LOWER(entry_name) = LOWER(?) THEN 0 ELSE 1 END, _id
     LIMIT ?
   `;
   const parameters = [
@@ -61,7 +91,7 @@ function lookupWithPattern(pattern, exactTerm, sourceLanguage, limit) {
     limit,
   ];
 
-  return database.prepare(sql).all(...parameters);
+  return database.prepare(sql).all(...parameters).map(decodeEntry);
 }
 
 export function lookup(term, sourceLanguage = 'tlh', limit = 5) {

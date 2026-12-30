@@ -53,6 +53,9 @@ erkennt.
 Heroku erhält den Token als Config Var `DISCORD_TOKEN`; der Token gehört nie
 ins Repository. Für den optionalen Begrüßungskanal wird `WELCOME_CHANNEL_ID`
 als Config Var gesetzt.
+Für eine Meldung nach jedem Neustart wird `RESTART_CHANNEL_ID` als Config Var
+mit der ID eines Text-Channels gesetzt. Die Meldung weist darauf hin, dass die
+persönlichen Einstellungen nach dem Neustart erneut gesetzt werden müssen.
 Für Anti-Flood-Meldungen wird optional `ANTIFLOOD_ALERT_CHANNEL_ID` als
 Moderatoren-Channel gesetzt. Der Bot benötigt **Moderate Members**, Zugriff auf
 diesen Channel und eine ausreichend hohe Rollenposition.

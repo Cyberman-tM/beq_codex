@@ -3,6 +3,7 @@ import { loadConfig } from './config.js';
 import { handleMessage } from './commands/index.js';
 import { countEntries } from './dictionary.js';
 import { announceMemberJoin } from './events/memberWelcome.js';
+import { announceRestart } from './events/restartAnnouncement.js';
 import { AntiFloodDetector } from './antiFlood.js';
 
 /**
@@ -38,9 +39,14 @@ if (config) {
   client.dictionaryEntryCount = countEntries();
   const antiFlood = new AntiFloodDetector({ alertChannelId: config.antiFloodAlertChannelId });
 
-  client.once(Events.ClientReady, (readyClient) => {
+  client.once(Events.ClientReady, async (readyClient) => {
     console.log(`[beq] Eingeloggt als ${readyClient.user.tag}`);
     console.log(`[beq] Bereit auf ${readyClient.guilds.cache.size} Server(n).`);
+    try {
+      await announceRestart(readyClient, config.restartChannelId);
+    } catch (error) {
+      console.error('[beq] Neustartmeldung konnte nicht gesendet werden:', error);
+    }
   });
 
   async function processMessage(message) {
